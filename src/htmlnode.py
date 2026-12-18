@@ -15,7 +15,8 @@ class HTMLNode():
         
         for i in self.props:
             result += f'{i}="{self.props[i]}"'
-        return result
+            result += " "
+        return result[:-1]
 
     def __repr__(self):
         return f"HTMLNode({self.tag}, {self.value}, {self.children}, {self.props})"
