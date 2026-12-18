@@ -10,6 +10,9 @@ class HTMLNode():
 
     def props_to_html(self) -> str:
         result = ""
+        if self.props is None:
+            return result
+        
         for i in self.props:
             result += f'{i}="{self.props[i]}"'
         return result
