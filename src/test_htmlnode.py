@@ -18,3 +18,9 @@ class TestHtmlNode(unittest.TestCase):
     def test_empty_props_returns_empty_string(self):
         htmlnode = HTMLNode("<html>", "this is a test",)
         self.assertEqual(htmlnode.props_to_html(), "")
+
+    def test_empty_dictionary_for_props(self):
+        props = {}
+        htmlnode = HTMLNode("tag", "value", None, props)
+
+        self.assertEqual(htmlnode.props_to_html(), "")
