@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import HTMLNode
+from htmlnode import HTMLNode, LeafNode
 
 class TestHtmlNode(unittest.TestCase):
 
@@ -24,3 +24,21 @@ class TestHtmlNode(unittest.TestCase):
         htmlnode = HTMLNode("tag", "value", None, props)
 
         self.assertEqual(htmlnode.props_to_html(), "")
+
+    def test_leaf_to_html_p(self):
+        node = LeafNode("p", "Hello, world!")
+        self.assertEqual(node.to_html(), "<p>Hello, world!</p>")
+
+    def test_leaf_to_html_link(self):
+        props = {"href": "https://www.google.com"}
+        node = LeafNode("a", "link", props)
+        self.assertEqual(node.to_html(), '<a href="https://www.google.com">link</a>' )
+
+    def test_leaf_when_value_none(self):
+        node = LeafNode("p", None)
+        with self.assertRaises(ValueError):
+            node.to_html()
+
+    def test_leaf_when_tag_none(self):
+        node = LeafNode(None, "Red Rising is the best book ever made.")
+        self.assertEqual(node.to_html(), "Red Rising is the best book ever made.")
