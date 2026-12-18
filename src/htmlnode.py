@@ -1,5 +1,5 @@
 class HTMLNode():
-    def __init__(self, tag: str = None, value: str = None, children: list[str] = None, props: dict[str: str] = None):
+    def __init__(self, tag: str = None, value: str = None, children: list[object] = None, props: dict[str: str] = None):
         self.tag = tag
         self.value = value
         self.children = children
@@ -27,7 +27,7 @@ class LeafNode(HTMLNode):
 
     def to_html(self):
         if not self.value:
-            raise ValueError
+            raise ValueError("no value was passed in")
         if not self.tag:
             return self.value
         if self.props:
@@ -37,3 +37,22 @@ class LeafNode(HTMLNode):
 
     def __repr__(self):
         return f"HTMLNode({self.tag}, {self.value}, {self.props})"
+
+
+class ParentNode(HTMLNode):
+    def __init__(self, tag: str, children: list[object], props: dict[str, str] = None):
+        super().__init__(tag, None, children, props)
+
+
+    def to_html(self):
+        if not self.tag:
+            raise ValueError("no tag was passed in")
+        if not self.children:
+            raise ValueError("no values for children")
+
+        result = f"<{self.tag}>"
+        for child in self.children:
+            result += child.to_html()
+
+        return result + f"</{self.tag}>"
+
