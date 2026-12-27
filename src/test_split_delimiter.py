@@ -50,3 +50,25 @@ class TestSplitDelimiter(unittest.TestCase):
         ]
         self.assertEqual(result, answer)
 
+    def test_non_text_node(self):
+        node = TextNode("non text node test", TextType.BOLD)
+        node_list = [node]
+        answer = [
+            TextNode("non text node test", TextType.BOLD)
+        ]
+        result = split_nodes_delimiter(node_list, "**", TextType.BOLD)
+        self.assertEqual(result, answer)
+
+    def test_multiple_delimited_sections(self):
+        node = TextNode("This is the **first** bold word and this is the **second** bold word", TextType.TEXT)
+        node_list = [node]
+        answer = [
+            TextNode("This is the ", TextType.TEXT),
+            TextNode("first", TextType.BOLD),
+            TextNode(" bold word and this is the ", TextType.TEXT),
+            TextNode("second", TextType.BOLD),
+            TextNode(" bold word", TextType.TEXT)
+        ]
+        result = split_nodes_delimiter(node_list, "**", TextType.BOLD)
+        self.assertEqual(result, answer)
+
